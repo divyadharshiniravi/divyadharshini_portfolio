@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Divyadharshini R — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0c0f;
+    --surface: #13151a;
+    --surface2: #1c1f27;
+    --accent: #e8c97e;
+    --accent2: #7eb8e8;
+    --accent3: #e87eb8;
+    --text: #e8e6df;
+    --muted: #7a7870;
+    --border: #2a2d38;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(11,12,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,201,126,0.07) 0%, transparent 70%);
+    top: -100px; right: -200px;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126,184,232,0.05) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-content { max-width: 800px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0c0f;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #f0d896; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,201,126,0.25); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute;
+    right: 3rem;
+    bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    margin-bottom: 3.5rem;
+    line-height: 1.1;
+  }
+
+  /* ---- ABOUT / SUMMARY ---- */
+  #about {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-text { font-size: 1rem; line-height: 1.9; color: #b5b3ac; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  .about-detail {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .detail-row:last-child { border-bottom: none; }
+
+  .detail-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .detail-val {
+    font-size: 0.9rem;
+    color: var(--text);
+    text-align: right;
+  }
+  .detail-val a { color: var(--accent2); text-decoration: none; }
+  .detail-val a:hover { text-decoration: underline; }
+
+  /* ---- SKILLS ---- */
+  #skills { max-width: 1100px; margin: 0 auto; }
+
+  .skills-wrapper { max-width: 1100px; margin: 0 auto; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-list {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #9a9890;
+  }
+
+  /* ---- EXPERIENCE ---- */
+  #experience {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-wrapper { max-width: 1100px; margin: 0 auto; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    text-align: right;
+  }
+
+  .exp-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #9a9890;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ---- PROJECTS ---- */
+  .projects-wrapper { max-width: 1100px; margin: 0 auto; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(232,201,126,0.04), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .project-card:hover { border-color: rgba(232,201,126,0.4); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    transition: color 0.3s;
+  }
+  .project-card:hover .project-num { color: rgba(232,201,126,0.15); }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-right: 3rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #9a9890;
+    flex: 1;
+  }
+
+  /* ---- PUBLICATIONS ---- */
+  #publications {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .pub-wrapper { max-width: 1100px; margin: 0 auto; }
+
+  .pub-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .pub-item:last-child { margin-bottom: 0; }
+
+  .pub-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .pub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .pub-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #9a9890;
+  }
+
+  /* ---- CONTACT ---- */
+  #contact { text-align: center; }
+  .contact-wrapper { max-width: 700px; margin: 0 auto; }
+
+  .contact-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.8rem 1.4rem;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 10rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-date { text-align: left; }
+    .hero-stats { position: static; flex-direction: row; margin-top: 3rem; gap: 3rem; }
+    .stat { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">D.R.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Software Engineering Student</div>
+    <h1 class="hero-name">Divya<em>dharshini</em><br/>Ravi</h1>
+    <p class="hero-desc">
+      Building <strong>secure, scalable software</strong> with a foundation in Python, Java, and backend systems. Passionate about backend architecture, REST APIs, and privacy-preserving AI.
+    </p>
+    <div class="hero-links">
+      <a href="mailto:dhivyadharshini512@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="https://github.com/divyadharshiniravi" target="_blank" class="btn btn-outline">GitHub →</a>
+      <a href="https://www.linkedin.com/in/divyadharshini-ravi/" target="_blank" class="btn btn-outline">LinkedIn →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">9.26</div>
+      <div class="stat-label">CGPA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Internships</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Who I Am</h2>
+      <p class="about-text">
+        I'm a Software Engineering student at <strong>Vellore Institute of Technology</strong>, pursuing an Integrated M.Tech with a strong CGPA of 9.26. My work spans backend development, encryption systems, and AI-driven applications.<br/><br/>
+        I'm drawn to problems where <strong>security, performance, and correctness</strong> all matter — building systems that are not just functional, but trustworthy. Currently exploring GoLang, Docker, CI/CD, and modern full-stack frameworks.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="about-detail">
+        <div class="detail-row">
+          <span class="detail-key">Degree</span>
+          <span class="detail-val">Integrated M.Tech, Software Engg.</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Institute</span>
+          <span class="detail-val">VIT India</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Expected</span>
+          <span class="detail-val">June 2027</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Phone</span>
+          <span class="detail-val">+91 8825436653</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Email</span>
+          <span class="detail-val"><a href="mailto:dhivyadharshini512@gmail.com">dhivyadharshini512@gmail.com</a></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">GitHub</span>
+          <span class="detail-val"><a href="https://github.com/divyadharshiniravi" target="_blank">divyadharshiniravi</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-wrapper">
+    <div class="reveal">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-title">Skills & Tools</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-list">Python · Java · C / C++ · SQL · Bash</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-cat">Backend & APIs</div>
+        <div class="skill-list">Flask · Spring Boot · REST APIs · Scalable Application Design</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-cat">Databases</div>
+        <div class="skill-list">MySQL · MongoDB · SQL Queries · Data Retrieval & Optimization</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-cat">Core CS</div>
+        <div class="skill-list">DSA · OOP · Operating Systems · Computer Networks · DBMS</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-cat">DevOps & Tools</div>
+        <div class="skill-list">Git · GitHub · Linux · Kali Linux · Docker (Basics) · Wireshark · VS Code</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-cat">Testing & Cloud</div>
+        <div class="skill-list">JUnit · Katalon Studio · Automation Testing · Basic AWS · Agile (Scrum) · SDLC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-wrapper">
+    <div class="reveal">
+      <div class="section-label">Work History</div>
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Dec 2025 — Jan 2026</div>
+      <div>
+        <div class="exp-company">CodeAlpha</div>
+        <div class="exp-role">Full Stack Development Intern</div>
+        <ul class="exp-bullets">
+          <li>Developed secure full-stack applications with authentication, database integration, and REST APIs.</li>
+          <li>Performed functional testing and basic vulnerability checks to ensure stable and secure application behavior.</li>
+          <li>Collaborated in end-to-end development and debugging within a team-oriented environment.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Jun 2025 — Jul 2025</div>
+      <div>
+        <div class="exp-company">Build Fast with AI</div>
+        <div class="exp-role">Generative AI Testing Intern</div>
+        <ul class="exp-bullets">
+          <li>Tested and validated generative AI workflows, identifying ~15+ failure cases and improving output reliability.</li>
+          <li>Reviewed AI responses for correctness, bias, and compliance with responsible AI guidelines.</li>
+          <li>Supported issue triaging and iterative fixes, contributing to faster incident resolution cycles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-wrapper">
+    <div class="reveal">
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">01</div>
+        <div class="project-name">Multilingual Enterprise Knowledge Assistant</div>
+        <div class="project-stack">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">RAG</span><span class="tag">MySQL</span><span class="tag">JWT</span>
+        </div>
+        <p class="project-desc">A secure enterprise knowledge system using Retrieval-Augmented Generation (RAG) for controlled document access with JWT auth and RBAC. Improved system reliability by ~30% through response validation and risk analysis.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">02</div>
+        <div class="project-name">RAVSE — Rapid Adaptive Video Security Encryption</div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">AES-GCM</span><span class="tag">RSA</span><span class="tag">OpenCV</span>
+        </div>
+        <p class="project-desc">Region-aware video security system using computer vision to detect sensitive data. Applied adaptive encryption and secure key management; strengthened workflows through systematic vulnerability analysis.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">03</div>
+        <div class="project-name">Smart Signal Synchronizer</div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Fuzzy Logic</span>
+        </div>
+        <p class="project-desc">Real-time traffic density analysis system for intelligent signal control. Evaluated system behavior under varying conditions to improve reliability and response accuracy.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="pub-wrapper">
+    <div class="reveal">
+      <div class="section-label">Research</div>
+      <h2 class="section-title">Publications</h2>
+    </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-badge">Journal Publication — Under Review</div>
+      <div class="pub-title">Machine Learning–Driven Self-Organizing VANETs (CO-SOV)</div>
+      <p class="pub-desc">A CO-SOV framework integrating Federated Learning and Gradient Boosting Decision Trees for privacy-preserving, low-latency traffic intelligence in vehicular ad-hoc networks.</p>
+    </div>
+
+    <div class="pub-item reveal">
+      <div class="pub-badge">Patent Publication</div>
+      <div class="pub-title">Adaptive Supportive Gadget using 3D Depth Imaging and Bespoken Gesture Smartness (ASGIBGS)</div>
+      <p class="pub-desc">An AI-driven assistive system integrating secure 3D sensing, gesture recognition, and encrypted multimodal interaction for accessibility applications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="contact-intro">Open to internships, collaborative projects, and interesting engineering problems. Reach out anytime.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:dhivyadharshini512@gmail.com" class="contact-link">✉ Email</a>
+      <a href="https://www.linkedin.com/in/divyadharshini-ravi/" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/divyadharshiniravi" target="_blank" class="contact-link">{ } GitHub</a>
+      <a href="tel:+918825436653" class="contact-link">✆ +91 8825436653</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Divyadharshini R &nbsp;·&nbsp; Built with care
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
